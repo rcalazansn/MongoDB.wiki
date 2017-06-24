@@ -19,7 +19,7 @@ https://www.mongodb.com/ (download MSI para facilitar)
 * mongo (enter) -> será mostrada a versão
   Obs: mensagem de falha de conexão normal, pois o serviço não está ativo ainda.
 
-### Bando de dados (mongoDB)
+### Banco de dados (mongoDB)
 * Por padrão o banco de dados mongoDB fica em: c:\data\db 
   (caso não tenha criar está estrutura de pastas)
 
