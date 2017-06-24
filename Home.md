@@ -66,7 +66,8 @@ SELECT: "db.pessoa.find({nome:'carlos alterado'}).pretty()", os dois registros q
 * INSERT / UPDATE: " db.pessoa.update({nome:'luiz'},{$set:{idade:2}},{multi:true, upsert:1})", o parâmetro _upsert:1_, faz a verificação se o registro existe ou não, caso exista é atualizado caso contrario ele é criado. "db.pessoa.find({nome:'luiz'}).pretty()"
 
 #### REMOVE
-
+* REMOVE: "db.pessoa.remove({nome:'rodrigo'}), remove o documento encontrado
+* REMOVE: "db.pessoa.remove({nome:'carlos alterado'}), remove os documentos encontrados, não existe um parâmetro de segurança como no update (atualiza apenas um documento por vez)
 
 
 
