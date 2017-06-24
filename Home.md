@@ -69,8 +69,11 @@ SELECT: "db.pessoa.find({nome:'carlos alterado'}).pretty()", os dois registros q
 * REMOVE: "db.pessoa.remove({nome:'rodrigo'}), remove o documento encontrado
 * REMOVE: "db.pessoa.remove({nome:'carlos alterado'}), remove os documentos encontrados, não existe um parâmetro de segurança como no update (atualiza apenas um documento por vez)
 
-
-
+### Inicializar Mongo (mongod) como serviço
+* Para não ter que abrir um terminal e digitar "mongod" para iniciar o serviço do mongo DB, basta encerrar o "mongo" e o "mongod" caso estejam em execução.
+* Criar uma pasta para armazenar _os logs_, criar na pasta padrão: _C:\data\log_
+* Abrir um novo terminal e digitar: _mongod --install --serviceName "Mongo DB" --serviceDisplayName "Mongo DB" --logpath c:\data\log\log.log_
+* Abrir serviços do Windows (services.msc), e basta encontrar o serviço criado "Mongo DB" e iniciar.
 
  
 
