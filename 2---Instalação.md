@@ -1,10 +1,3 @@
-### Comparativo (banco de dados)
-
-SQL Sever   MongoDB
-Tabelas     Collections
-Linhas      Documentos
-Colunas     Campos
-
 ### Instalação
 https://www.mongodb.com/ (download MSI para facilitar)
 
