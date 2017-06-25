@@ -40,3 +40,40 @@ SELECT: "db.pessoa.find({nome:'carlos alterado'}).pretty()", os dois registros q
 #### REMOVE
 * REMOVE: "db.pessoa.remove({nome:'rodrigo'}), remove o documento encontrado
 * REMOVE: "db.pessoa.remove({nome:'carlos alterado'}), remove os documentos encontrados, não existe um parâmetro de segurança como no update (atualiza apenas um documento por vez)
+
+### OPERADORES
+* Inserir alguns registos para testar cada um dos operadores:
+* db.pessoa.insert({nome:'maria 1', idade:10, estadocivil:'solteira'})
+* db.pessoa.insert({nome:'maria 2', idade:15, estadocivil:'solteira'})
+* db.pessoa.insert({nome:'maria 3', idade:20, estadocivil:'solteira'})
+* db.pessoa.insert({nome:'maria 4', idade:25, estadocivil:'casada'})
+* db.pessoa.insert({nome:'MARIA', idade:30, estadocivil:'casada'})
+* db.pessoa.insert({nome:'dona maria', idade:50, estadocivil:'casada'})
+* db.pessoa.find()
+
+* **$eq** -> db.pessoa.find({idade:{$eq:15}})
+* **$gt** -> db.pessoa.find({idade:{$gt:15}})
+* **$gte** -> db.pessoa.find({idade:{$gte:15}})
+* **$lt** -> db.pessoa.find({idade:{$lt:15}})
+* **$lte** -> db.pessoa.find({idade:{$lte:15}})
+* **$ne** -> db.pessoa.find({estadocivil:{$ne:'casada'}})
+* **$in** -> db.pessoa.find({idade:{$in:[10,20,30]}})
+* **$nin** -> db.pessoa.find({idade:{$nin:[10,20,30]}})
+* **distinct** -> db.pessoa.distinct('estadocivil')
+* **$regex** -> db.pessoa.find({nome:{$regex:/^maria/}}) -> apenas registro que começam com "maria"
+* **$regex** -> db.pessoa.find({nome:{$regex:/.*maria.*/}}) -> todos os registro que tenham maria
+* **$or** -> db.pessoa.find({$or:[{nome:{$eq:'maria'}}, {idade:{$eq:15}}]})
+* **$and** -> db.pessoa.find({$and:[{nome:{$regex:/.*maria.*/}}, {idade:{$eq:15}}]})
+* **$exists** -> db.pessoa.find({idade:{$exists:true}}) -> retorna todos os documentos (registros) que estejam com o campo idade preechido, os que tiverem com ele vazio são ignorados
+* **$like** -> db.pessoa.find({nome:/maria/}) -> todos os documentos que possuem maria
+* **$like** -> db.pessoa.find({nome:/maria$/}) -> todos os documentos que terminam com maria
+* **$like** -> db.pessoa.find({nome:/^maria/}) -> todos os documentos que começam com maria (minusculo)
+* **$like** -> db.pessoa.find({nome:/^MARIA/}) -> todos os documentos que começam com MARIA (maiúsculo)
+* **$like** -> db.pessoa.find({nome:/^MARIA/i}) -> todos os documentos que começam com MARIA (minusculo / maiúsculo)
+
+
+
+
+
+
+
